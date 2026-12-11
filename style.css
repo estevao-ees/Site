@@ -1,0 +1,589 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde-neon: #00ff41;
+    --verde-brilho: #9dffb5;
+    --vermelho-alerta: #ff2a4b;
+}
+
+.escondido {
+    display: none !important;
+}
+
+/* =========================================================
+   ETAPA 1: FUNDO VERMELHO MESCLADO COM SOMBRAS (SEM AURAS)
+   ========================================================= */
+body.modo-normal {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    color: #fff1f2;
+    background-color: #160104;
+    background-image:
+        radial-gradient(ellipse at 22% 20%, rgba(190, 12, 38, 0.58) 0%, transparent 52%),
+        radial-gradient(ellipse at 78% 28%, rgba(112, 5, 22, 0.65) 0%, transparent 56%),
+        radial-gradient(ellipse at 50% 68%, rgba(145, 8, 28, 0.45) 0%, transparent 62%),
+        radial-gradient(ellipse at 15% 88%, rgba(12, 0, 2, 0.96) 0%, transparent 58%),
+        radial-gradient(ellipse at 86% 85%, rgba(10, 0, 2, 0.96) 0%, transparent 60%),
+        linear-gradient(155deg, #80051b 0%, #4a0210 42%, #240107 78%, #0d0002 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body.modo-normal::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    box-shadow:
+        inset 0 0 150px rgba(0, 0, 0, 0.85),
+        inset 0 0 55px rgba(8, 0, 1, 0.75);
+}
+
+.tela-normal {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+/* JANELA / CARTÃO DETALHADO */
+.cartao-acesso {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 44px 34px 36px;
+    border-radius: 24px;
+    text-align: center;
+    background: linear-gradient(
+        160deg,
+        rgba(46, 4, 12, 0.86) 0%,
+        rgba(22, 1, 5, 0.92) 55%,
+        rgba(12, 0, 3, 0.96) 100%
+    );
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 165, 178, 0.28);
+    box-shadow:
+        0 32px 68px rgba(0, 0, 0, 0.82),
+        0 12px 26px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 210, 218, 0.32),
+        inset 0 -14px 28px rgba(0, 0, 0, 0.55);
+    animation: surgirCartao 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cartao-acesso:hover {
+    transform: translateY(-4px);
+}
+
+@keyframes surgirCartao {
+    from { opacity: 0; transform: translateY(22px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.canto {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba(255, 200, 130, 0.65);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.c-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+.c-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+.c-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.c-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+.selo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #ffd180;
+    margin-bottom: 22px;
+}
+
+.linha-selo {
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 209, 128, 0.7), transparent);
+}
+
+.emblema-central {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anel-externo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 195, 125, 0.5);
+    animation: girarAnel 16s linear infinite;
+}
+
+.anel-rapido {
+    animation-duration: 5s;
+}
+
+@keyframes girarAnel {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.anel-interno {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffd180;
+    background: radial-gradient(circle at 30% 30%, #9e0b26 0%, #3d020d 100%);
+    border: 1px solid rgba(255, 209, 128, 0.45);
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.65),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.cartao-acesso h1,
+.titulo-loading {
+    font-family: 'Cinzel', serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+    margin-bottom: 12px;
+}
+
+.descricao-acesso {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #f3c6ce;
+    margin-bottom: 22px;
+}
+
+.divisor-ornamental {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.divisor-ornamental span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 180, 192, 0.35), transparent);
+}
+
+.divisor-ornamental i {
+    font-style: normal;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffd180;
+}
+
+/* BOTÃO ENTRAR */
+.btn-entrar-luxo {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 17px 28px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 214, 140, 0.65);
+    background: linear-gradient(135deg, #e01138 0%, #9c0622 52%, #690215 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.65),
+        0 6px 18px rgba(224, 17, 56, 0.45),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 10px rgba(45, 0, 9, 0.55);
+    animation: conviteBotao 2.4s ease-in-out infinite;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+@keyframes conviteBotao {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+}
+
+.brilho-passagem {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+    transform: skewX(-22deg);
+    animation: passarBrilho 3.2s infinite;
+    pointer-events: none;
+}
+
+@keyframes passarBrilho {
+    0% { left: -75%; }
+    45%, 100% { left: 135%; }
+}
+
+.btn-entrar-luxo:hover {
+    animation: none;
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.1);
+}
+
+.btn-entrar-luxo:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.seta-btn {
+    font-size: 1.25rem;
+    transition: transform 0.25s ease;
+}
+
+.btn-entrar-luxo:hover .seta-btn {
+    transform: translateX(5px);
+}
+
+.rodape-cartao {
+    display: block;
+    margin-top: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1.6px;
+    color: rgba(243, 198, 206, 0.65);
+}
+
+/* =========================================================
+   ETAPA 2: CARREGAMENTO LENTO COM DETALHES DA JANELA ENTRAR
+   ========================================================= */
+.tela-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+}
+
+.tela-loading.sair {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+}
+
+.cartao-loading-detalhado {
+    background: linear-gradient(
+        160deg,
+        rgba(38, 4, 10, 0.84) 0%,
+        rgba(14, 6, 8, 0.9) 55%,
+        rgba(4, 12, 6, 0.94) 100%
+    );
+    border: 1px solid rgba(255, 209, 128, 0.34);
+}
+
+.texto-status-loading {
+    min-height: 24px;
+    margin-bottom: 18px;
+}
+
+.barra-loading-externa {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 209, 128, 0.45);
+    overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.barra-loading-interna {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b80d2c 0%, #ffd180 55%, #00ff41 100%);
+    transition: width 0.12s linear;
+}
+
+/* =========================================================
+   ETAPA 3: MODO HACKER PARA ASSUSTAR
+   ========================================================= */
+body.modo-hacker {
+    font-family: 'Share Tech Mono', monospace;
+    background: #010502;
+    color: var(--verde-neon);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#hacker-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 255, 65, 0.04) 3px,
+        rgba(0, 0, 0, 0.25) 4px
+    );
+}
+
+.camada-avisos-flutuantes {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.aviso-flutuante-alerta {
+    position: absolute;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: rgba(185, 10, 38, 0.88);
+    border: 1px solid #ff6b81;
+    box-shadow: 0 0 18px rgba(255, 42, 75, 0.75);
+    max-width: 240px;
+    animation: piscarRapidoAviso 0.45s infinite alternate;
+}
+
+.aviso-flutuante-alerta.verde {
+    color: #021205;
+    background: rgba(0, 255, 65, 0.9);
+    border: 1px solid #c8ffd4;
+    box-shadow: 0 0 18px rgba(0, 255, 65, 0.75);
+}
+
+@keyframes piscarRapidoAviso {
+    0% { opacity: 0.15; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1.04); }
+}
+
+.tela-alerta-invasao {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: impactoTela 0.45s ease-out forwards;
+}
+
+@keyframes impactoTela {
+    0% { opacity: 0; transform: scale(1.08); }
+    30% { transform: translateX(-8px); }
+    60% { transform: translateX(8px); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.caixa-alerta-critico {
+    width: 100%;
+    max-width: 680px;
+    background: rgba(3, 12, 5, 0.88);
+    border: 2px solid var(--verde-neon);
+    border-radius: 12px;
+    padding: 28px 24px 32px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 38px rgba(0, 255, 65, 0.25), inset 0 0 24px rgba(255, 42, 75, 0.14);
+}
+
+.faixa-perigo {
+    background: rgba(255, 42, 75, 0.2);
+    border: 1px solid var(--vermelho-alerta);
+    color: #ff6b81;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    animation: piscarAlerta 0.85s infinite alternate;
+}
+
+@keyframes piscarAlerta {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+.icone-caveira {
+    font-size: 3.4rem;
+    color: var(--verde-neon);
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: pulsarCaveira 1.1s infinite alternate;
+}
+
+@keyframes pulsarCaveira {
+    from { transform: scale(0.95); }
+    to { transform: scale(1.08); }
+}
+
+.titulo-invasao {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--verde-neon);
+    text-shadow: 0 0 14px rgba(0, 255, 65, 0.8);
+    margin-bottom: 12px;
+}
+
+.subtitulo-invasao {
+    font-size: 1.05rem;
+    color: var(--verde-brilho);
+    min-height: 28px;
+    margin-bottom: 22px;
+}
+
+.caixa-dados-vitima {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(0, 255, 65, 0.35);
+    border-radius: 8px;
+    padding: 16px 18px;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.linha-dado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(0, 255, 65, 0.2);
+    font-size: 0.92rem;
+}
+
+.linha-dado:last-child {
+    border-bottom: none;
+}
+
+.linha-dado span {
+    color: #9dffb5;
+}
+
+.linha-dado strong {
+    color: var(--verde-neon);
+}
+
+.texto-vermelho {
+    color: #ff4d6d !important;
+}
+
+.log-invasao {
+    background: rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(0, 255, 65, 0.28);
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--verde-neon);
+    min-height: 92px;
+    margin-bottom: 18px;
+}
+
+.caixa-contagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(255, 42, 75, 0.16);
+    border: 1px solid var(--vermelho-alerta);
+    font-size: 1rem;
+    color: #ffd6dc;
+}
+
+.caixa-contagem strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.35rem;
+    color: #ff4d6d;
+}
+
+/* =========================================================
+   ETAPA 4: APENAS UMA CAVEIRA GIGANTE PISCANDO
+   ========================================================= */
+.tela-caveira-gigante {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.caveira-gigante {
+    font-size: clamp(11rem, 36vw, 24rem);
+    line-height: 1;
+    color: var(--verde-neon);
+    text-shadow: 0 0 35px rgba(0, 255, 65, 0.9), 0 0 85px rgba(0, 255, 65, 0.55);
+    animation: piscarCaveiraGigante 0.45s infinite alternate;
+}
+
+@keyframes piscarCaveiraGigante {
+    0% {
+        opacity: 0.08;
+        transform: scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@media (max-width: 600px) {
+    .cartao-acesso { padding: 36px 22px 28px; }
+    .cartao-acesso h1, .titulo-loading { font-size: 1.4rem; }
+    .titulo-invasao { font-size: 1.65rem; letter-spacing: 1.5px; }
+    .caixa-alerta-critico { padding: 20px 16px 24px; }
+    .aviso-flutuante-alerta { font-size: 0.72rem; max-width: 170px; padding: 6px 9px; }
+}
